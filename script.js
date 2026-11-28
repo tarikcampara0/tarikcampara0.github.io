@@ -33,3 +33,19 @@ if ('IntersectionObserver' in window && !reducedMotion) {
 } else {
   $$('[data-reveal]').forEach((element) => element.classList.add('revealed'));
 }
+
+// Size the name so it spans its container exactly. On phones it stacks and the CSS size applies.
+const monuments = $$('.monument');
+function fitNames() {
+  monuments.forEach((name) => {
+    name.style.fontSize = '';
+    if (window.matchMedia('(max-width: 640px)').matches) return;
+    const range = document.createRange();
+    range.selectNodeContents(name);
+    const size = parseFloat(getComputedStyle(name).fontSize);
+    name.style.fontSize = `${(size * name.clientWidth) / range.getBoundingClientRect().width * 0.99}px`;
+  });
+}
+fitNames();
+document.fonts?.ready.then(fitNames);
+window.addEventListener('resize', fitNames);

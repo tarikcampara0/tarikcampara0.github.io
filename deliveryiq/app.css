@@ -1,0 +1,105 @@
+/* DeliveryIQ prototype. A working app screen, so it keeps quiet lines and small labels. */
+.iq {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  min-height: 640px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.iq h3, .iq h4, .iq p, .iq ul, .iq ol, .iq dl, .iq dd { margin: 0; padding: 0; }
+.iq ul, .iq ol { list-style: none; }
+.iq button { font: inherit; color: inherit; cursor: pointer; }
+.iq button:disabled { cursor: default; opacity: 0.4; }
+.iq-fallback { grid-column: 1 / -1; padding: 28px; }
+
+.iq-side { display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #f0f1f3; }
+.iq-brand { font-size: 17px; font-weight: 700; }
+.iq-projects { display: flex; flex-direction: column; gap: 4px; }
+.iq-projects button { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 10px; border: 0; background: transparent; text-align: left; }
+.iq-projects button:hover { background: #e4e6ea; }
+.iq-projects button[aria-pressed="true"] { background: #fff; font-weight: 600; }
+
+.iq-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 20px clamp(14px, 2vw, 28px); }
+.iq-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.iq h3 { font: 700 21px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; }
+.iq h4 { margin-bottom: 10px; font: 600 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.iq-head p, .iq-hint { color: #4d555c; }
+
+.iq-pill { display: inline-block; flex: none; padding: 2px 8px; font-size: 13px; font-weight: 600; white-space: nowrap; background: #e8eaed; }
+.iq-pill.is-good { background: #daf0e4; color: #0d5c38; }
+.iq-pill.is-warn { background: #ffedc2; color: #6e4700; }
+.iq-pill.is-bad { background: #fbdcdc; color: #8e1620; }
+
+.iq-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.iq-summary div { padding: 10px 12px; background: #f0f1f3; }
+.iq-summary dt { color: #4d555c; font-size: 13px; }
+.iq-summary dd { font-size: 18px; font-weight: 600; }
+.iq .is-bad:not(.iq-pill) { color: #a51d29; }
+
+.iq-tabs, .iq-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.iq-button { min-height: 36px; padding: 0 12px; border: 0; background: #e8eaed; font-weight: 600; transition: background-color 120ms, transform 80ms; }
+.iq-button:hover:not(:disabled) { background: #d9dce1; }
+.iq-button:active:not(:disabled) { transform: translateY(1px); }
+.iq-button.is-primary, .iq-tabs .iq-button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.iq-button.is-text { align-self: flex-start; margin-top: auto; padding: 0; background: none; text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
+.iq-button.is-text:hover:not(:disabled) { background: none; }
+
+.iq-view { display: flex; flex-direction: column; gap: 18px; }
+.iq-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.iq-columns section > .iq-button { margin-top: 10px; }
+
+.iq-gantt { display: flex; flex-direction: column; gap: 10px; }
+.iq-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 120px; gap: 12px; align-items: center; }
+.iq-row-name { display: flex; flex-direction: column; }
+.iq-row-name span, .iq-change span { color: #4d555c; font-size: 13px; }
+.iq-track { position: relative; height: 30px; background: #f0f1f3; }
+.iq-track i { position: absolute; display: block; }
+.iq-track .iq-bar { top: 6px; height: 14px; background: #2f6fb3; transition: left 300ms, width 300ms; }
+.iq-track .iq-base { bottom: 3px; height: 3px; background: #8b939b; }
+.iq-track .iq-today { top: 0; bottom: 0; width: 2px; background: var(--ink); }
+.iq .iq-bar.is-done, .iq .iq-meter .is-done { background: #8b939b; }
+.iq .iq-bar.is-late, .iq .iq-meter .is-late { background: #c8323f; }
+.iq-row-actions { display: flex; justify-content: flex-end; gap: 4px; }
+
+.iq-checks label { display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer; }
+.iq-checks input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.iq-change { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+.iq-change > div:first-child { display: flex; flex-direction: column; }
+
+.iq-bars { display: flex; flex-direction: column; gap: 10px; }
+.iq-bars li { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 5.5em; gap: 10px; align-items: center; }
+.iq-bars strong { text-align: right; }
+.iq-meter { height: 14px; background: #f0f1f3; }
+.iq-meter i { display: block; height: 100%; background: #2f6fb3; }
+.iq-figure { margin: 14px 0 4px !important; font-size: 28px; font-weight: 700; }
+
+.iq-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.iq-board section { padding: 10px; background: #f0f1f3; }
+.iq-cards { display: flex; flex-direction: column; gap: 6px; }
+.iq-card { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 10px; border: 0; background: #fff; text-align: left; }
+.iq-card:hover { background: #e3edf8; }
+.iq-velocity { display: flex; align-items: flex-end; gap: 10px; height: 112px; }
+.iq-velocity li { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 36px; font-size: 13px; }
+.iq-velocity i { display: block; width: 100%; background: #8b939b; transition: height 300ms; }
+.iq-velocity i.is-now { background: #2f6fb3; }
+
+.iq-report { margin: 0; padding: 16px; background: #f0f1f3; font: 400 13px/1.6 ui-monospace, Consolas, monospace; /* taste-skill-ignore: plain-text report output */ white-space: pre-wrap; }
+.iq-message { min-height: 1.45em; color: #0d5c38; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .iq { grid-template-columns: minmax(0, 1fr); }
+  .iq-button.is-text { margin-top: 0; }
+  .iq-columns { grid-template-columns: minmax(0, 1fr); }
+  .iq-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .iq-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (max-width: 640px) {
+  .iq-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iq-board { grid-template-columns: minmax(0, 1fr); }
+  .iq-projects button { flex-direction: row; justify-content: space-between; align-items: center; min-height: 44px; }
+  .iq-button { min-height: 44px; }
+  .iq-bars li { grid-template-columns: minmax(0, 7em) minmax(0, 1fr) 5em; }
+}
