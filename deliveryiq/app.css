@@ -5,7 +5,7 @@
   min-height: 640px;
   background: #fff;
   color: var(--ink);
-  font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 15px/1.45 "Geist", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 .iq h3, .iq h4, .iq p, .iq ul, .iq ol, .iq dl, .iq dd { margin: 0; padding: 0; }
@@ -23,8 +23,8 @@
 
 .iq-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 20px clamp(14px, 2vw, 28px); }
 .iq-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.iq h3 { font: 700 21px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; }
-.iq h4 { margin-bottom: 10px; font: 600 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.iq h3 { font: 700 21px/1.25 "Geist", system-ui, sans-serif; letter-spacing: 0; }
+.iq h4 { margin-bottom: 10px; font: 600 15px/1.35 "Geist", system-ui, sans-serif; }
 .iq-head p, .iq-hint { color: #4d555c; }
 
 .iq-pill { display: inline-block; flex: none; padding: 2px 8px; font-size: 13px; font-weight: 600; white-space: nowrap; background: #e8eaed; }
@@ -36,7 +36,7 @@
 .iq-summary div { padding: 10px 12px; background: #f0f1f3; }
 .iq-summary dt { color: #4d555c; font-size: 13px; }
 .iq-summary dd { font-size: 18px; font-weight: 600; }
-.iq .is-bad:not(.iq-pill) { color: #a51d29; }
+.iq .is-bad:not(.iq-pill) { color: #c42420; }
 
 .iq-tabs, .iq-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .iq-button { min-height: 36px; padding: 0 12px; border: 0; background: #e8eaed; font-weight: 600; transition: background-color 120ms, transform 80ms; }
@@ -56,11 +56,11 @@
 .iq-row-name span, .iq-change span { color: #4d555c; font-size: 13px; }
 .iq-track { position: relative; height: 30px; background: #f0f1f3; }
 .iq-track i { position: absolute; display: block; }
-.iq-track .iq-bar { top: 6px; height: 14px; background: #2f6fb3; transition: left 300ms, width 300ms; }
+.iq-track .iq-bar { top: 6px; height: 14px; background: #2457e6; transition: left 300ms, width 300ms; }
 .iq-track .iq-base { bottom: 3px; height: 3px; background: #8b939b; }
 .iq-track .iq-today { top: 0; bottom: 0; width: 2px; background: var(--ink); }
 .iq .iq-bar.is-done, .iq .iq-meter .is-done { background: #8b939b; }
-.iq .iq-bar.is-late, .iq .iq-meter .is-late { background: #c8323f; }
+.iq .iq-bar.is-late, .iq .iq-meter .is-late { background: #e5322d; }
 .iq-row-actions { display: flex; justify-content: flex-end; gap: 4px; }
 
 .iq-checks label { display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer; }
@@ -72,18 +72,18 @@
 .iq-bars li { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 5.5em; gap: 10px; align-items: center; }
 .iq-bars strong { text-align: right; }
 .iq-meter { height: 14px; background: #f0f1f3; }
-.iq-meter i { display: block; height: 100%; background: #2f6fb3; }
+.iq-meter i { display: block; height: 100%; background: #2457e6; }
 .iq-figure { margin: 14px 0 4px !important; font-size: 28px; font-weight: 700; }
 
 .iq-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .iq-board section { padding: 10px; background: #f0f1f3; }
 .iq-cards { display: flex; flex-direction: column; gap: 6px; }
 .iq-card { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 10px; border: 0; background: #fff; text-align: left; }
-.iq-card:hover { background: #e3edf8; }
+.iq-card:hover { background: #e6ecfd; }
 .iq-velocity { display: flex; align-items: flex-end; gap: 10px; height: 112px; }
 .iq-velocity li { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 36px; font-size: 13px; }
 .iq-velocity i { display: block; width: 100%; background: #8b939b; transition: height 300ms; }
-.iq-velocity i.is-now { background: #2f6fb3; }
+.iq-velocity i.is-now { background: #2457e6; }
 
 .iq-report { margin: 0; padding: 16px; background: #f0f1f3; font: 400 13px/1.6 ui-monospace, Consolas, monospace; /* taste-skill-ignore: plain-text report output */ white-space: pre-wrap; }
 .iq-message { min-height: 1.45em; color: #0d5c38; font-weight: 600; }
